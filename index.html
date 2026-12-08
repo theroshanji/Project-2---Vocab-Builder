@@ -1,301 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vocab Builder</title>
+
+    <title>Vocab Builder | Learn English Words</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
 
 </head>
-<body>
 
-<nav class="bg-white shadow-sm px-4 md:px-8 py-4">
+<body class="bg-slate-50 text-gray-800">
 
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <header class="bg-[#6c9a99] shadow-sm sticky top-0 z-50">
 
-        <div class="w-20 m-auto sm:m-0">
-            <img src="images/Vocab Builder Lightbulb Logo.png" alt="logo">
-        </div>
-        <div class="hidden md:flex items-center gap-6">
+        <nav class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
 
-            <a href="#"  class="text-gray-600 hover:text-blue-600">
-                Home
+            <div class="w-20 m-auto sm:m-0">
+                    <img src="Images/Vocab Builder Lightbulb Logo.png" alt="logo">
+                </div>
+
+            <div class="hidden md:flex items-center gap-8">
+
+                <a href="#home" class=" hover:text-blue-600 font-medium">
+                    Home
+                </a>
+
+                <a href="#myWords" class=" hover:text-blue-600 font-medium">
+                    My Words
+                </a>
+
+                <a href="#quiz" class=" hover:text-blue-600 font-medium">
+                    Quiz
+                </a>
+
+            </div>
+
+            <a href="#search"
+                class="bg-[#1f63a9] text-white px-5 py-2.5 rounded-xl hover:bg-[#197b39] transition">
+                Get Started
             </a>
 
-            <a class="text-gray-600 hover:text-blue-600">
-                Search
-            </a>
+        </nav>
 
-            <a href="#" class="text-gray-600 hover:text-blue-600">
-                My Words
-            </a>
+    </header>
+    
+    <section id="home" class="bg-gradient-to-br from-blue-50 via-slate-50 to-blue-100 py-16 md:py-24">
 
-            <a href="#" class="text-gray-600 hover:text-blue-600">
-                Quiz
-            </a>
+        <div class="max-w-4xl mx-auto px-4 text-center">
 
-        </div>
+            <p class="text-[#fa9402] font-semibold mb-4 tracking-wider">
+                BUILD YOUR ENGLISH VOCABULARY
+            </p>
 
-        <!--  Menu Bar -->
-        <button class="md:hidden text-2xl">
-            ☰
-        </button>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
 
-    </div>
+                Learn New Words.
+                <span class="text-[#fa9402]">Speak Better.</span>
 
-</nav>
+            </h1>
 
-<!-- Search Section Start -->
+            <p class="text-gray-600 mt-5 text-base md:text-lg max-w-2xl mx-auto">
 
-<section class="max-w-3xl mx-auto px-4 py-12 md:py-16 text-center">
+                Discover meanings, pronunciation and examples
+                of English words.
 
-    <!-- Heading -->
-    <h2 class="text-3xl md:text-4xl font-bold text-slate-800">
-        Build Your Vocabulary
-    </h2>
-
-    <!-- Subtitle -->
-    <p class="text-slate-500 mt-3 text-sm md:text-base">
-        Discover meanings, pronunciation and examples of English words.
-    </p>
-
-    <!-- Search Box -->
-    <div class="flex flex-col sm:flex-row gap-3 mt-8">
-
-        <input
-            type="text"
-            id="wordInput"
-            placeholder="Enter an English word..."
-            class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500"
-        >
-
-        <button
-            id="searchBtn"
-            class="bg-blue-600 text-white px-7 py-3 rounded-lg hover:bg-blue-700"
-        >
-            Search
-        </button>
-
-    </div>
-
-</section>
+            </p>
 
 
-<!-- Word Result Section -->
+            <!-- Search Box -->
 
-<section
-    id="resultSection"
-    class="max-w-3xl mx-auto px-4 pb-12"
->
+            <div id="search" class="bg-white p-4 sm:p-6 rounded-2xl shadow-lg mt-9">
 
-    <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 md:p-8">
+                <div class="flex flex-col sm:flex-row gap-3">
 
-        <!-- Word and Audio -->
-        <div class="flex items-center justify-between gap-4">
+                    <input
+                        type="text"
+                        id="wordInput"
+                        placeholder="Enter an English word..."
+                        class="flex-1 min-w-0 border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[#fa9402] focus:ring-2 focus:ring-orange-100"
+                    >
 
-            <div>
-                <h2
-                    id="wordTitle"
-                    class="text-3xl font-bold text-slate-800"
-                >
-                    Beautiful
-                </h2>
+                    <button
+                        id="searchBtn"
+                        class="bg-blue-600 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition font-semibold">
 
-                <p id="phonetic" class="text-slate-500 mt-2">
-                    /ˈbjuːtɪfəl/
+                        Search Word
+
+                    </button>
+
+                </div>
+
+
+                <!-- Loading Message -->
+
+                <p id="loadingMessage" class="hidden text-blue-600 mt-4">
+
+                    Searching... Please wait.
+
                 </p>
-            </div>
 
-            <button
-                id="audioBtn"
-                class="bg-blue-100 text-blue-600 p-3 rounded-full"
-                aria-label="Play pronunciation"
-            >
-                🔊
-            </button>
+
+                <!-- Error Message -->
+
+                <p id="errorMessage" class="hidden text-red-500 mt-4">
+
+                </p>
+
+            </div>
 
         </div>
 
-        <!-- Meaning -->
-        <div class="mt-7">
+        <!-- result box  -->
 
-            <h3 class="font-semibold text-slate-800">
+
+        <div id="resultSection" class="hidden max-w-3xl mx-auto px-4 py-10">
+
+        <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-6 md:p-8">
+
+            <!-- Word Heading -->
+
+            <div class="flex justify-between items-center flex-wrap gap-4">
+
+                <div>
+
+                    <h2 id="wordTitle" class="text-3xl font-bold text-gray-900">
+
+                    </h2>
+
+                    <p id="phonetic" class="text-gray-500 mt-2">
+
+                    </p>
+
+                </div>
+
+
+                <!-- Audio Button -->
+
+                <button
+                    id="audioBtn"
+                    class="bg-blue-100 text-blue-600 px-5 py-3 rounded-full hover:bg-blue-200 transition">
+
+                <i class="fa-solid fa-volume-high"></i>
+
+                </button>
+
+            </div>
+
+
+            <hr class="my-6 border-gray-200">
+
+
+            <!-- Part of Speech -->
+
+            <p class="text-sm text-blue-600 font-semibold mb-2">
+
+                PART OF SPEECH
+
+            </p>
+
+            <p id="partOfSpeech" class="text-gray-700 mb-6">
+
+            </p>
+
+
+            <!-- Meaning -->
+
+            <h3 class="text-lg font-bold mb-2">
+
                 Meaning
+
             </h3>
 
-            <p id="meaning" class="text-slate-600 mt-2">
-                Pleasing to the senses or mind.
+            <p id="meaning" class="text-gray-600 leading-relaxed">
+
             </p>
 
-        </div>
 
-        <!-- Part of Speech -->
-        <div class="mt-5">
+            <!-- Example -->
 
-            <h3 class="font-semibold text-slate-800">
-                Part of Speech
+            <h3 class="text-lg font-bold mt-6 mb-2">
+
+                Example Sentence
+
             </h3>
 
-            <p id="partOfSpeech" class="text-blue-600 mt-2">
-                Adjective
+            <p id="example" class="text-gray-600 leading-relaxed italic">
+
             </p>
 
-        </div>
 
-        <!-- Example -->
-        <div class="mt-5">
-
-            <h3 class="font-semibold text-slate-800">
-                Example
-            </h3>
-
-            <p id="example" class="text-slate-600 mt-2">
-                She has a beautiful garden.
-            </p>
-
-        </div>
-
-        <!-- Save Button -->
-        <button
-            id="saveBtn"
-            class="w-full mt-8 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
-        >
-            + Save Word
-        </button>
-
-    </div>
-
-</section>
-
-<!-- My Words Section -->
-<section
-    id="myWordsSection"
-    class="max-w-5xl mx-auto px-4 py-10 "
->
-
-    <h2 class="text-2xl font-bold text-slate-800 mb-6">
-        My Saved Words
-    </h2>
-
-    <!-- Search Saved Words -->
-    <input
-        type="text"
-        id="savedSearch"
-        placeholder="Search saved words..."
-        class="w-full border border-slate-300 rounded-lg p-3 mb-6 outline-none focus:border-blue-500"
-    >
-
-    <!-- Saved Words List -->
-    <div
-        id="savedWordsList"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-    >
-
-    </div>
-
-</section>
-<!-- Quiz Section -->
-<section
-    id="quizSection"
-    class="max-w-3xl mx-auto px-4 py-10 "
->
-
-    <div class="bg-white p-5 md:p-8 rounded-2xl shadow-md border">
-
-        <!-- Heading -->
-        <h2 class="text-2xl font-bold text-slate-800">
-            Vocabulary Quiz
-        </h2>
-
-        <p class="text-slate-500 mt-2">
-            Test your vocabulary knowledge.
-        </p>
-
-        <!-- Question -->
-        <div class="mt-8">
-
-            <p class="text-sm text-blue-600 font-semibold">
-                Question
-            </p>
-
-            <h3
-                id="quizQuestion"
-                class="text-xl font-bold text-slate-800 mt-2"
-            >
-                What is the meaning of Beautiful?
-            </h3>
-
-        </div>
-
-        <!-- Reveal Answer Button -->
-        <button
-            id="revealBtn"
-            class="bg-blue-600 text-white px-6 py-3 rounded-lg mt-6 hover:bg-blue-700"
-        >
-            Reveal Answer
-        </button>
-
-        <!-- Answer -->
-        <div
-            id="quizAnswer"
-            class="hidden bg-green-50 text-green-700 p-4 rounded-lg mt-5"
-        >
-            Pleasing to the senses.
-        </div>
-
-        <!-- Quiz Actions -->
-        <div class="flex flex-col sm:flex-row gap-3 mt-6">
+            <!-- Save Button -->
 
             <button
-                id="knownBtn"
-                class="bg-green-600 text-white px-5 py-3 rounded-lg"
-            >
-                I Knew It
-            </button>
+                id="saveBtn"
+                class="bg-green-600 text-white px-6 py-3 rounded-xl mt-8 hover:bg-green-700 transition">
 
-            <button
-                id="unknownBtn"
-                class="bg-red-500 text-white px-5 py-3 rounded-lg"
-            >
-                I Didn't Know
+                + Save Word
+
             </button>
 
         </div>
 
     </div>
 
-</section>
+    </section>
 
-<!-- Footer -->
-<footer class="bg-slate-900 text-white mt-16">
 
-    <div class="max-w-6xl mx-auto px-4 py-8">
-
-        <div class="">
-
-            <div class="w-20 m-auto">
-            <img src="images/Vocab Builder Lightbulb Logo.png" alt="logo">
-            </div>
-
-            <p class="text-slate-400 mt-3 text-sm text-center">
-                Learn new words every day and improve your English.
-            </p>
-
-        </div>
-
-        <hr class="border-slate-700 my-6">
-
-        <p class="text-center text-slate-400 text-sm">
-            © 2026 VocabBuilder. All rights reserved.
-        </p>
-
-    </div>
-
-</footer>
-
+    <!-- ================= WORD RESULT SECTION ================= -->
 
     
+    <footer class="bg-[#6c9a99] text-white mt-12">
+
+        <div class="max-w-7xl mx-auto px-4 py-10 text-center">
+
+            <div class="w-20 m-auto  ">
+                <img src="Images/Vocab Builder Lightbulb Logo.png" alt="logo">
+            </div>
+
+            <p class="text-gray-900 mt-3">
+
+                Learn a new word every day and improve your English.
+
+            </p>
+
+
+            <div class="flex justify-center flex-wrap gap-6 mt-6 text-sm">
+
+                <a href="#home" class="hover:text-blue-800">
+                    Home
+                </a>
+
+                <a href="#myWords" class="hover:text-blue-800">
+                    My Words
+                </a>
+
+                <a href="#quiz" class="hover:text-blue-800">
+                    Quiz
+                </a>
+
+            </div>
+
+
+            <hr class="border-gray-700 my-7">
+
+
+            <p class="text-gray-900 text-sm">
+
+                © 2026 Vocab Builder. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
 </body>
+
 </html>
